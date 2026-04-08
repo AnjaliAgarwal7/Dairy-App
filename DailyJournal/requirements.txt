@@ -1,0 +1,4 @@
+Placements-
+
+1. preparing the base profile 
+- generate base profile in chatgpt with - upload current resume, mention your core skills 

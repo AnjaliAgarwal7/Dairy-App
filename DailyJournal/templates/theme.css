@@ -1,0 +1,156 @@
+/* ---------------- Body & Page Background ---------------- */
+/* Neutral page background before theme is selected */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: #ffffff; /* default if no theme */
+}
+
+
+body.default {
+    background-color: #f4f5f9; /* your desired default */
+    color: #333;
+}
+S
+
+/* ---------------- Container ---------------- */
+.container {
+  background-color: rgba(255, 255, 255, 0.25); /* semi-transparent */
+  padding: 40px 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  max-width: 900px;
+  width: 90%;
+  box-sizing: border-box;
+  backdrop-filter: blur(5px); /* optional: blur behind container */
+}
+
+/* ---------------- Heading ---------------- */
+h1 {
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* ---------------- Theme Grid ---------------- */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 per row */
+  gap: 25px;
+  justify-items: center;
+}
+
+/* ---------------- Theme Card ---------------- */
+.theme-card {
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.theme-card:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* ---------------- Hidden Radio ---------------- */
+input[type="radio"] {
+  display: none;
+}
+
+/* ---------------- Theme Box ---------------- */
+.theme-box {
+  width: 160px;
+  height: 160px;
+  border-radius: 15px;
+  border: 3px solid transparent;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  background-size: cover;
+  background-position: center;
+  transition: all 0.3s ease;
+}
+
+/* Highlight selected theme */
+input[type="radio"]:checked + .theme-box {
+  border: 3px solid #4a90e2;
+  box-shadow: 0 0 12px rgba(74,144,226,0.8);
+}
+
+/* ---------------- Theme Names ---------------- */
+.theme-name {
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #333;
+}
+
+/* ---------------- Continue Button ---------------- */
+.btn {
+  margin-top: 35px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  padding: 12px 40px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover {
+  background-color: #357ABD;
+}
+
+/* ---------------- Theme Box Previews ---------------- */
+/* Page background changes according to theme */
+/* ---------------- Theme Backgrounds ---------------- */
+body.men1 {
+    background: linear-gradient(135deg, #a8dadc,#a8dadc ); /* soft teal → muted blue */
+    color: #333; /* dark text for readability */
+}
+
+body.women1 {
+    background: linear-gradient(135deg, #ffc1cc, #ffdee9); /* pastel pink → soft peach */
+    color: #333; /* dark text for readability */
+}
+
+body.simple {
+    background: linear-gradient(135deg, #f1f1f1, #dcdcdc);
+    color: #333;
+}
+
+body.women2 {
+    background: url('/static/images/women2.jpg') center/cover no-repeat;
+    color: white;
+}
+
+body.boys {
+    background: url('/static/images/boy.jpg') center/cover no-repeat;
+    color: white;
+}
+
+body.girls {
+    background: url('/static/images/girl.jpg') center/cover no-repeat;
+    color: white;
+}
+
+/* ---------------- Buttons ---------------- */
+button, .btn {
+    transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+    transform: scale(1.05);
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 768px) {
+  .entry-container { width: 80%; padding: 30px; }
+}
+
+@media (max-width: 500px) {
+  .entry-container { width: 90%; padding: 20px; }
+}
+

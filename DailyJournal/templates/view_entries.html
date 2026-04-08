@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Past Entries</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        transition: background 0.5s ease;
+      }
+
+      .entry {
+        background: rgba(255, 255, 255, 0.25);
+        padding: 20px;
+        margin: 15px auto;
+        width: 70%;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        backdrop-filter: blur(5px);
+        position: relative;
+        z-index: 1;
+      }
+
+      h2 { color:  #fffcfc; margin-bottom: 20px; text-align: center; }
+      h3 { color:  #fffcfc; margin-bottom: 10px; }
+      small { color: #fffcfc; }
+      p { color:  #fffcfc; }
+      small { color: #fffcfc; }
+      a { display: inline-block; margin-top: 20px; text-decoration: none; color: #fefcff; font-weight: 600; }
+
+      /* ---------------- Theme Backgrounds ---------------- */
+      body.men1 {
+    background: linear-gradient(135deg, #a8dadc, #457b9d); /* soft teal → muted blue */
+    color: #333; /* dark text for readability */
+}
+
+body.women1 {
+    background: linear-gradient(135deg, #ffc1cc, #ffdee9); /* pastel pink → soft peach */
+    color: #333; /* dark text for readability */
+}
+
+      body.simple { background: linear-gradient(135deg, #f1f1f1, #dcdcdc); color: #333; }
+      body.women2 { background: url('{{ url_for("static", filename="images/women2.jpg") }}') no-repeat center/cover; color: white; }
+      body.boys { background: url('{{ url_for("static", filename="images/boy.jpg") }}') no-repeat center/cover; color: white; }
+      body.girls { background: url('{{ url_for("static", filename="images/girl.jpg") }}') no-repeat center/cover; color: white; }
+
+      /* Overlay for image themes */
+      body.women2::before,
+      body.boys::before,
+      body.girls::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.3);
+        z-index: 0;
+      }
+
+      /* Ensure entry content is above overlay */
+      .entry, h2, a {
+        position: relative;
+        z-index: 1;
+      }
+
+      @media (max-width: 768px) {
+        .entry { width: 90%; }
+      }
+    </style>
+</head>
+<body class="{{ theme }}">
+    <h2>{{ username }}'s Past Entries</h2>
+
+    {% if entries %}
+        {% for title, content, date in entries %}
+            <div class="entry">
+                <h3>{{ title }}</h3>
+                <p>{{ content }}</p>
+                <small>{{ date }}</small>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No entries yet. Start writing your first entry!</p>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</body>
+</html>

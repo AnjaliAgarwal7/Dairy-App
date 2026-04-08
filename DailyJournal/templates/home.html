@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Journal | Home</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: url('{{ url_for("static", filename="images/diary-bg.jpg") }}') no-repeat center center/cover;
+      color: #2d2d2d;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Optional soft overlay for better readability */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.3);
+      z-index: 0;
+    }
+
+    /* Navbar buttons */
+    .navbar {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      z-index: 2;
+    }
+
+    .navbar button {
+      background-color: #8b5cf6;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 20px;
+      margin-left: 12px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(139, 92, 246, 0.4);
+    }
+
+    .navbar button:hover {
+      background-color: #7c3aed;
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(124, 58, 237, 0.6);
+    }
+
+    /* Main content (top-left positioning) */
+    .content {
+      position: absolute;
+      top: 20%;
+      left: 8%;
+      max-width: 600px;
+      z-index: 2;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .content h1 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #3c3a70;
+      margin-bottom: 15px;
+    }
+
+    .content span {
+      color: #8b5cf6;
+    }
+
+   .content p {
+  font-size: 18px;
+  color: #2f2f2f;
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 550px;
+  margin-top: 20px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  font-family: 'Georgia', 'Poppins', serif;
+  letter-spacing: 0.3px;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 15px 25px;
+  border-radius: 12px;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .content {
+        top: 15%;
+        left: 5%;
+        max-width: 90%;
+      }
+      .content h1 { font-size: 32px; }
+      .content p { font-size: 15px; }
+      .navbar { right: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <button onclick="location.href='/login'">Login</button>
+    <button onclick="location.href='/signup'">Sign Up</button>
+  </div>
+
+  <div class="content">
+    <h1>Welcome to <span>Daily Journal</span></h1>
+    <p>Your personal digital space to write, reflect, and rediscover yourself every day.  
+       Start journaling your thoughts and memories effortlessly — anytime, anywhere.</p>
+  </div>
+</body>
+</html>

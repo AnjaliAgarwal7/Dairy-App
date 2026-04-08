@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup | Daily Journal</title>
+  <style>
+    body {margin:0;padding:0;height:100vh;display:flex;justify-content:center;align-items:center;font-family:Poppins;background:linear-gradient(135deg,#fbc2eb,#a6c1ee);}
+    .signup-container {background:white;padding:40px 50px;border-radius:15px;box-shadow:0 8px 25px rgba(0,0,0,0.2);text-align:center;width:360px;}
+    input {width:85%; padding:10px; margin:8px 0; border-radius:8px; border:1px solid #ccc; text-align:center; outline:none;}
+    button {background-color:#6a5acd;color:white;border:none;border-radius:8px;padding:10px 25px; cursor:pointer;margin-top:10px;}
+    button:hover {background-color:#7b68ee; transform:scale(1.05);}
+    a {color:#6a5acd; text-decoration:none;}
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h1>📝 Create Account</h1>
+    <form action="/signup" method="POST">
+      <input type="text" name="username" placeholder="Enter username" required><br>
+      <input type="password" name="password" placeholder="Enter password" required><br>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="/login">Login</a></p>
+  </div>
+</body>
+</html>

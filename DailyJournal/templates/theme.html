@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Your Theme</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      background: #f4f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 900px;
+      width: 90%;
+      padding: 40px 20px;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      justify-items: center;
+    }
+
+    .theme-card {
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .theme-card:hover {
+      transform: scale(1.05);
+    }
+
+    input[type="radio"] {
+      display: none;
+    }
+
+    .theme-box {
+      width: 160px;
+      height: 160px;
+      border-radius: 15px;
+      border: 3px solid transparent;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+    }
+
+    input[type="radio"]:checked + .theme-box {
+      border: 3px solid #4a90e2;
+      box-shadow: 0 0 12px rgba(74, 145, 226, 0);
+    }
+
+    .theme-name {
+      margin-top: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: #333;
+    }
+
+    .btn {
+      margin-top: 35px;
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      padding: 12px 40px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #357ABD;
+    }
+
+    /* Theme previews */
+    /* Soft Gradient for Men1 */
+.men1 {
+  background: linear-gradient(135deg, #a8dadc, #457b9d); /* soft teal → muted blue */
+  color: #333; /* dark text for readability */
+}
+
+/* Soft Gradient for Women1 */
+.women1 {
+  background: linear-gradient(135deg, #ffc1cc, #ffdee9); /* pastel pink → soft peach */
+  color: #333; /* dark text for readability */
+}
+
+    .simple { background: linear-gradient(135deg, #f1f1f1, #dcdcdc); }
+    .women2 { background: url('/static/images/women2.jpg') center/cover no-repeat; }
+    .boys { background: url('/static/images/boy.jpg') center/cover no-repeat; }
+    .girls { background: url('/static/images/girl.jpg') center/cover no-repeat; }
+
+    @media (max-width: 768px) {
+      .theme-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .theme-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body class="{{ theme }}">
+  <div class="container">
+    <h1>🎨 Choose Your Journal Theme</h1>
+    <form action="{{ url_for('theme') }}" method="POST">
+      <div class="theme-grid">
+        <label class="theme-card">
+          <input type="radio" name="theme" value="men1" {% if theme=='men1' %}checked{% endif %}>
+          <div class="theme-box men1"></div>
+          <div class="theme-name">Cool Blue</div>
+        </label>
+
+        <label class="theme-card">
+          <input type="radio" name="theme" value="women1" {% if theme=='women1' %}checked{% endif %}>
+          <div class="theme-box women1"></div>
+          <div class="theme-name">Soft Pink</div>
+        </label>
+
+        <label class="theme-card">
+          <input type="radio" name="theme" value="simple" {% if theme=='simple' %}checked{% endif %}>
+          <div class="theme-box simple"></div>
+          <div class="theme-name">Minimal Grey</div>
+        </label>
+
+        <label class="theme-card">
+          <input type="radio" name="theme" value="women2" {% if theme=='women2' %}checked{% endif %}>
+          <div class="theme-box women2"></div>
+          <div class="theme-name">Blossom</div>
+        </label>
+
+        <label class="theme-card">
+          <input type="radio" name="theme" value="boys" {% if theme=='boys' %}checked{% endif %}>
+          <div class="theme-box boys"></div>
+          <div class="theme-name">Superhero</div>
+        </label>
+
+        <label class="theme-card">
+          <input type="radio" name="theme" value="girls" {% if theme=='girls' %}checked{% endif %}>
+          <div class="theme-box girls"></div>
+          <div class="theme-name">Dreamy</div>
+        </label>
+      </div>
+      <button type="submit" class="btn">Continue →</button>
+    </form>
+  </div>
+</body>
+</html>
